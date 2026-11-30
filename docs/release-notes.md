@@ -6,7 +6,7 @@
 
 ### Update button in the portal
 
-Administrators (group `kestrel-admin`) can update the machine from the portal's **Administration** page, **System update**: check for updates, install the newest release as a new boot environment in the background, restart into it after an explicit confirmation, or cancel a staged update. It is the same `kestrel-update` as on the console, with the same trial boot and automatic fall back. See [updating from the portal](updating.md#updating-from-the-portal). **Tested against simulations only**: it has not been used to install and restart a real machine yet.
+Administrators (group `kestrel-admin`) can update the machine from the portal's **Administration** page, **System update**: check for updates, install the newest release as a new boot environment in the background, restart into it after an explicit confirmation, or cancel a staged update. It is the same `kestrel-update` as on the console, with the same trial boot and automatic fall back. See [updating from the portal](updating.md#updating-from-the-portal). **Checked on a real server:** the page lists the boot environments and **Check for updates** works. Installing, restarting and cancelling through the page were tested against simulations only and have not been used on a real machine yet.
 
 ### Updates come from this repository
 

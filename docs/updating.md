@@ -44,7 +44,7 @@ From 0.3.9-beta, members of the group `kestrel-admin` can do the same in the por
 
 The page does not pick a version, source or channel, force a downgrade, prune, `sync` or roll back to an older version; those stay on the console. Every action is logged in the journal with the administrator's name.
 
-> **Not yet proven on a real machine.** The page was written and tested against simulations; nothing was installed and rebooted through it. Watch the first real update on the console (`sudo kestrel-update list`, `journalctl -u kestrel-sessiond -f`).
+> **What has been checked on a real machine.** On a real server (0.3.9-beta, no GPU) the page was opened by an administrator: it listed the boot environments and the running version, and **Check for updates** ran and answered "Up to date". **Installing, restarting and cancelling through the page have not been used on a real machine yet** (they were tested against simulations only). Watch the first real update on the console (`sudo kestrel-update list`, `journalctl -u kestrel-sessiond -f`).
 
 ## Commands
 
