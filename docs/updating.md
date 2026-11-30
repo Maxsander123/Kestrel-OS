@@ -12,14 +12,14 @@ rpool/home, rpool/games    shared by all boot environments, never touched
 
 ## Quick version
 
-For images up to 0.3.8, tell the machine where the releases are, once. Put these lines into `/etc/kestrel/update.conf` (as root):
+For images up to 0.3.8, tell the machine where the releases are, once (from 0.3.9-beta the image ships both settings). Put these lines into `/etc/kestrel/update.conf` (as root):
 
 ```
 source = github:Maxsander123/Kestrel-OS
 channel = prerelease
 ```
 
-Releases are pre-releases while the major version is 0, so `channel = prerelease` is needed. From the next release after 0.3.8 the image ships the source as its default; the channel line is still needed while the version is 0.x. Then:
+Releases are pre-releases while the major version is 0, so `channel = prerelease` is needed. From 0.3.9-beta the image ships this source and the `prerelease` channel as its defaults. Then:
 
 ```sh
 sudo kestrel-update check
@@ -32,6 +32,19 @@ sudo kestrel-update list         # after the boot: "good", flags "active,next"
 `apply --reboot` reboots straight into it.
 
 ![kestrel-update list](img/update-01-list.png)
+
+## Updating from the portal
+
+From 0.3.9-beta, members of the group `kestrel-admin` can do the same in the portal: **Administration, System update**. No console or SSH is needed.
+
+1. The page shows the **running version** and the **boot environments** (version, created, status `trial` or `good`, flags `active` = running, `next` = starts at the next boot). After a restart into a trial it says which trial boot it is; it confirms itself as `good` when the system has come up healthy.
+2. **Check for updates** is `kestrel-update check` (read-only): *up to date*, *version X available*, or the error text. If the channel hides a newer pre-release, the page says so; the channel and the source are settings of the machine (`/etc/kestrel/update.conf`) and cannot be changed from the page.
+3. **Install update** stages the newest release (`kestrel-update apply`, never with `--reboot`) as a **background job**. The page shows the state (running, finished, failed) and the end of the output, and updates itself. Only one job runs at a time.
+4. When the job has finished, the update is **staged**: a boot environment that boots next. The page then offers **Restart now** and **Cancel staged update**. *Restart now* asks for a confirmation that names the version and says how many sessions end: everyone is disconnected, the machine restarts within seconds and comes back by itself, and it **returns to the old version on its own** if the new one does not come up healthy ([trial boots](#trial-boots-and-rollback)). Restart soon after installing: accounts or settings changed after the install are not in the update ([changes between `apply` and the reboot](#changes-between-apply-and-the-reboot)).
+
+The page does not pick a version, source or channel, force a downgrade, prune, `sync` or roll back to an older version; those stay on the console. Every action is logged in the journal with the administrator's name.
+
+> **Not yet proven on a real machine.** The page was written and tested against simulations; nothing was installed and rebooted through it. Watch the first real update on the console (`sudo kestrel-update list`, `journalctl -u kestrel-sessiond -f`).
 
 ## Commands
 
@@ -60,10 +73,10 @@ The pictures use a fabricated newer release (the real one with a marker file and
 
 | Key | Default | Meaning |
 |---|---|---|
-| `source` | `github:Maxsander123/Kestrel-OS` from the release after 0.3.8; set it yourself on older images | `github:owner/repo`, an `https://` directory URL, or a local directory (`/srv/updates`, `file:///srv/updates`) |
+| `source` | `github:Maxsander123/Kestrel-OS` from 0.3.9-beta; set it yourself on older images | `github:owner/repo`, an `https://` directory URL, or a local directory (`/srv/updates`, `file:///srv/updates`) |
 | `github_api` | `https://api.github.com` | API base for `github:` sources |
 | `token_file` | none | File with a GitHub token, needed only for private repositories |
-| `channel` | `stable` | `stable` or `prerelease` |
+| `channel` | `prerelease` from 0.3.9-beta (`stable` before) | `stable` or `prerelease` |
 | `keep` | `3` | Boot environments kept besides the running one |
 | `auto_prune` | `true` | Prune after a new boot environment is confirmed good |
 | `auto_apply` | `false` | Let the timer stage updates (never reboots) |
@@ -78,7 +91,7 @@ The pictures use a fabricated newer release (the real one with a marker file and
 
 ### Channels
 
-`stable` ignores pre-releases, `prerelease` considers everything. A release is a pre-release when its version has a suffix (`1.0.0-rc1`, `0.5.0-beta.2`) **or its major version is 0**. So while Kestrel OS is below 1.0 every release is a pre-release and an installed system only sees updates with `channel = prerelease`; `kestrel-update check` says so when a newer pre-release exists.
+`stable` ignores pre-releases, `prerelease` considers everything. A release is a pre-release when its version has a suffix (`1.0.0-rc1`, `0.5.0-beta.2`) **or its major version is 0**. So while Kestrel OS is below 1.0 every release is a pre-release and an installed system only sees updates with `channel = prerelease` (the default from 0.3.9-beta; older images need it in `/etc/kestrel/update.conf`); `kestrel-update check` says so when a newer pre-release exists.
 
 ### Sources
 

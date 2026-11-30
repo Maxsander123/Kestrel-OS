@@ -89,7 +89,7 @@ sudo kestrel-update list
 sudo kestrel-update rollback
 ```
 
-While the major version is 0, every release is a pre-release, so an installed machine only sees updates with `channel = prerelease` in `/etc/kestrel/update.conf`, and it needs the update source `github:Maxsander123/Kestrel-OS`. From the next release after 0.3.8 the image ships exactly that source as the default. **For images up to 0.3.8**, write these two lines into `/etc/kestrel/update.conf` (as root):
+While the major version is 0, every release is a pre-release, so an installed machine only sees updates with `channel = prerelease` in `/etc/kestrel/update.conf`, and it needs the update source `github:Maxsander123/Kestrel-OS`. From 0.3.9-beta the image ships exactly that source and channel as the default, and administrators can also update from the portal (**Administration, System update**, see [updating](docs/updating.md#updating-from-the-portal)). **For images up to 0.3.8**, write these two lines into `/etc/kestrel/update.conf` (as root):
 
 ```
 source = github:Maxsander123/Kestrel-OS

@@ -2,6 +2,16 @@
 
 > **Read this first.** Only the entry for 0.3.8-beta is detailed. The earlier entries are **summarised from the documentation and may be incomplete or attribute a feature to the wrong release**; they are not a complete changelog. Each release on the [Releases page](https://github.com/Maxsander123/Kestrel-OS/releases) carries its own notes and checksums.
 
+## 0.3.9-beta
+
+### Update button in the portal
+
+Administrators (group `kestrel-admin`) can update the machine from the portal's **Administration** page, **System update**: check for updates, install the newest release as a new boot environment in the background, restart into it after an explicit confirmation, or cancel a staged update. It is the same `kestrel-update` as on the console, with the same trial boot and automatic fall back. See [updating from the portal](updating.md#updating-from-the-portal). **Tested against simulations only**: it has not been used to install and restart a real machine yet.
+
+### Updates come from this repository
+
+The default update source is now `github:Maxsander123/Kestrel-OS` with the `prerelease` channel (every release below 1.0 is a pre-release, so with `stable` an installed system would never have seen an update). Machines on 0.3.8 or older keep their old setting: write `source = github:Maxsander123/Kestrel-OS` and `channel = prerelease` into `/etc/kestrel/update.conf` once. The `Documentation=` lines of the services point to this documentation.
+
 ## 0.3.8-beta
 
 Four changes, all aimed at running on small machines and at the lock screen of the desktops.
